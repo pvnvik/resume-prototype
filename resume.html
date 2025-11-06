@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>John Doe - Portfolio</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            padding: 0.5rem 1rem;
+        }
+
+        nav a:hover, nav a.active {
+            color: #764ba2;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 2.5rem;
+        }
+
+        h2 {
+            color: #764ba2;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            color: #667eea;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .hero img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 5px solid white;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            color: white;
+            font-size: 1.3rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .resume-section {
+            margin-bottom: 2rem;
+        }
+
+        .job, .education-item {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .job:last-child, .education-item:last-child {
+            border-bottom: none;
+        }
+
+        .job-header, .education-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .job-title, .degree {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.2rem;
+        }
+
+        .company, .school {
+            color: #764ba2;
+            font-style: italic;
+        }
+
+        .date {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .skill-category h4 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            color: #667eea;
+            font-size: 1.5rem;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #764ba2;
+            transform: scale(1.2);
+        }
+
+        ul {
+            margin-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .bio-content {
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .bio-content p {
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#home" class="nav-link active">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#resume" class="nav-link">Resume</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <div class="hero">
+                <h1>PVN Vikrant</h1>
+                <p>Full Stack Developer</p>
+            </div>
+            <div class="card">
+                <h2>Welcome!</h2>
+                <p>I'm a passionate developer with over 5 years of experience building web applications and solving complex problems. I specialize in creating efficient, scalable solutions that make a difference.</p>
+                <p>Explore my portfolio to learn more about my work, skills, and experience.</p>
+                <div class="social-links">
+                    <a href="#" title="LinkedIn">🔗</a>
+                    <a href="#" title="GitHub">💻</a>
+                    <a href="#" title="Twitter">🐦</a>
+                    <a href="#" title="Email">📧</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- About Page -->
+        <div id="about" class="page">
+            <div class="card">
+                <h2>About Me</h2>
+                <div class="bio-content">
+                    <p>Hello! I'm PVN Vikrant, a full stack developer based in Bangalore, KA. My journey into technology began during my college years when I discovered the power of code to transform ideas into reality.</p>
+                    
+                    <p>With an ongoing Bachelor's degree in Computer Science, I've had the opportunity to work on diverse projects ranging from e-commerce platforms to enterprise SaaS applications. I thrive in collaborative environments where I can contribute to meaningful solutions that impact users' lives.</p>
+                    
+                    <p>My approach to development is centered around clean code, user-centric design, and continuous learning. I'm constantly exploring new technologies and methodologies to stay at the forefront of the rapidly evolving tech landscape.</p>
+                    
+                    <h3>What I Do</h3>
+                    <p>I specialize in building full-stack web applications using modern frameworks and tools. Whether it's architecting scalable backend systems, crafting intuitive user interfaces, or optimizing application performance, I bring a holistic perspective to every project.</p>
+                    
+                    <h3>Beyond Code</h3>
+                    <p>When I'm not coding, you'll find me hiking in the Bay Area trails, experimenting with new recipes in the kitchen, or contributing to open-source projects. I believe in maintaining a healthy work-life balance and finding inspiration outside of technology.</p>
+                    
+                    <h3>Let's Connect</h3>
+                    <p>I'm always interested in connecting with fellow developers, potential collaborators, or anyone passionate about technology. Feel free to reach out through the contact page!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resume Page -->
+        <div id="resume" class="page">
+            <div class="card">
+                <h2>Professional Experience</h2>
+                <div class="resume-section">
+                    <article class="job">
+                        <div class="job-header">
+                            <div>
+                                <div class="job-title">Freelance</div>
+                                <div class="company">Bizgull inc</div>
+                            </div>
+                            <div class="date">Aug 2025</div>
+                        </div>
+                        <ul>
+                            <li>Led development of microservices architecture serving 500K+ daily users</li>
+                            <li>Reduced application load time by 40% through performance optimization</li>
+                            <li>Mentored junior developers and conducted code reviews</li>
+                            <li>Implemented CI/CD pipelines improving deployment efficiency by 60%</li>
+                        </ul>
+                    </article>
+
+                    <article class="job">
+                        <div class="job-header">
+                            <div>
+                                <div class="job-title">Full Stack Developer</div>
+                                <div class="company">Digital Innovations Inc.</div>
+                            </div>
+                            <div class="date">Jun 2025 - Jun 2025</div>
+                        </div>
+                        <ul>
+                            <li>Developed RESTful APIs and responsive web applications</li>
+                            <li>Collaborated with UX team to implement intuitive user interfaces</li>
+                            <li>Managed database design and optimization for PostgreSQL</li>
+                            <li>Participated in Agile development processes and sprint planning</li>
+                        </ul>
+                    </article>
+
+
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Education</h2>
+                <div class="resume-section">
+                    <article class="education-item">
+                        <div class="education-header">
+                            <div>
+                                <div class="degree">Bachelor of Engineering in Computer Science</div>
+                                <div class="school">Atria Institute of Technology, Bangalore</div>
+                            </div>
+                            <div class="date">2023 - 2027</div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h4>Frontend</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">React</span>
+                            <span class="skill-tag">Vue.js</span>
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">TypeScript</span>
+                            <span class="skill-tag">HTML/CSS</span>
+                            <span class="skill-tag">jQuery</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h4>Backend</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Node.js</span>
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">Java</span>
+                            <span class="skill-tag">Express</span>
+                            <span class="skill-tag">Django</span>
+                            <span class="skill-tag">REST APIs</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h4>Database</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">PostgreSQL</span>
+                            <span class="skill-tag">MongoDB</span>
+                            <span class="skill-tag">Redis</span>
+                            <span class="skill-tag">MySQL</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h4>Tools & Others</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Git</span>
+                            <span class="skill-tag">Docker</span>
+                            <span class="skill-tag">AWS</span>
+                            <span class="skill-tag">CI/CD</span>
+                            <span class="skill-tag">Agile</span>
+                            <span class="skill-tag">Testing</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Page -->
+        <div id="contact" class="page">
+            <div class="card">
+                <h2>Get In Touch</h2>
+                <p style="text-align: center; margin-bottom: 2rem;">I'd love to hear from you! Whether you have a question or just want to say hi, feel free to drop me a message.</p>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            // Navigation handling
+            $('.nav-link').click(function(e) {
+                e.preventDefault();
+                const target = $(this).attr('href').substring(1);
+                
+                // Update active nav link
+                $('.nav-link').removeClass('active');
+                $(this).addClass('active');
+                
+                // Show target page with fade effect
+                $('.page').removeClass('active');
+                $('#' + target).addClass('active');
+                
+                // Smooth scroll to top
+                $('html, body').animate({ scrollTop: 0 }, 400);
+            });
+
+            // Form submission handling
+            $('#contactForm').submit(function(e) {
+                e.preventDefault();
+                
+                const name = $('#name').val();
+                const email = $('#email').val();
+                const subject = $('#subject').val();
+                const message = $('#message').val();
+                
+                // Simulate form submission
+                $(this).fadeOut(300, function() {
+                    $(this).html(`
+                        <div style="text-align: center; padding: 2rem;">
+                            <h3 style="color: #667eea;">Thank you, ${name}!</h3>
+                            <p>Your message has been received. I'll get back to you soon at ${email}.</p>
+                        </div>
+                    `).fadeIn(300);
+                });
+            });
+
+            // Add hover effect to cards
+            $('.card').hover(
+                function() {
+                    $(this).css('transform', 'translateY(-5px)');
+                },
+                function() {
+                    $(this).css('transform', 'translateY(0)');
+                }
+            );
+
+            // Smooth transition for card hover
+            $('.card').css('transition', 'transform 0.3s ease');
+
+            // Skill tag animation on hover
+            $('.skill-tag').hover(
+                function() {
+                    $(this).css({
+                        'transform': 'scale(1.1)',
+                        'box-shadow': '0 3px 10px rgba(102, 126, 234, 0.4)'
+                    });
+                },
+                function() {
+                    $(this).css({
+                        'transform': 'scale(1)',
+                        'box-shadow': 'none'
+                    });
+                }
+            );
+
+            $('.skill-tag').css('transition', 'all 0.3s ease');
+        });
+    </script>
+</body>
+</html>
